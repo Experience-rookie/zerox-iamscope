@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e '.[dev]'
+      - name: Test
+        run: pytest
+      - name: Lint
+        run: ruff check .
+      - name: Analyze advanced fixture
+        run: zerox-iamscope analyze --snapshot tests/fixtures/advanced_snapshot.json --format sarif --output zerox-iamscope.sarif
+      - name: Generate remediation artifacts
+        run: zerox-iamscope remediate --snapshot tests/fixtures/advanced_snapshot.json --output-dir zerox-remediation
+      - name: Verify generated artifacts are safe templates
+        shell: bash
+        run: |
+          test "$(find zerox-remediation -name remediate.sh | wc -l)" -eq 3
+          test "$(find zerox-remediation -name remediation.tf | wc -l)" -eq 3
+          ! grep -R -E 'aws secretsmanager get-secret-value|aws ssm get-parameter' zerox-remediation
+      - name: Run validation matrix
+        run: python scripts/validation_matrix.py
+      - name: Run false-positive probe
+        run: python scripts/false_positive_probe.py

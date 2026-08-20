@@ -1,0 +1,58 @@
+{
+  "account_id": "123456789012",
+  "region": "us-east-1",
+  "principals": [
+    {
+      "arn": "arn:aws:iam::123456789012:role/ExternalDeployRole",
+      "type": "role",
+      "trust": {"Principal": {"AWS": "*"}},
+      "permissions": ["sts:AssumeRole"]
+    },
+    {
+      "arn": "arn:aws:iam::123456789012:role/PartnerRole",
+      "type": "role",
+      "trust": {"Principal": {"AWS": "999999999999"}},
+      "permissions": ["sts:AssumeRole"]
+    },
+    {
+      "arn": "arn:aws:iam::123456789012:role/AppRole",
+      "type": "role",
+      "permissions": ["s3:GetObject", "s3:ListBucket", "iam:PassRole", "lambda:CreateFunction"],
+      "policies": [
+        {
+          "Effect": "Allow",
+          "Action": ["iam:PassRole", "lambda:CreateFunction"],
+          "Resource": "*"
+        }
+      ]
+    },
+    {
+      "arn": "arn:aws:iam::123456789012:user/BuildUser",
+      "type": "user",
+      "permissions": [],
+      "policies": [
+        {
+          "Effect": "Allow",
+          "Action": ["iam:AttachRolePolicy", "iam:PutRolePolicy"],
+          "Resource": "*"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "arn": "arn:aws:s3:::customer-data-prod",
+      "service": "s3",
+      "public": true,
+      "sensitive": true,
+      "policy": {"Principal": "*", "Action": "s3:GetObject"}
+    },
+    {
+      "arn": "arn:aws:lambda:us-east-1:123456789012:function:billing",
+      "service": "lambda",
+      "role": "arn:aws:iam::123456789012:role/AppRole",
+      "public": false,
+      "sensitive": true
+    }
+  ]
+}

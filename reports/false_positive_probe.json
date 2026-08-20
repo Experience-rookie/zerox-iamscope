@@ -1,0 +1,12 @@
+{
+  "constrained_passrole_lambda": [
+    {
+      "confidence": 0.62,
+      "id": "CP-IAM-PE-001",
+      "priority_score": 3.65,
+      "severity": "medium"
+    }
+  ],
+  "explicit_deny_only": [],
+  "service_principal_trust": []
+}

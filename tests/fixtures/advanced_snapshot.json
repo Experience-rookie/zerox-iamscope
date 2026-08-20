@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "account_id": "123456789012",
+  "region": "us-east-1",
+  "collector": {"provider": "aws", "read_only": true, "secret_values_collected": false},
+  "principals": [
+    {
+      "arn": "arn:aws:iam::123456789012:role/DeployRole",
+      "type": "role",
+      "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::123456789012:role/BuilderRole"}, "Action": "sts:AssumeRole"}]},
+      "permissions": [],
+      "policies": [{"PolicyName": "Deploy", "Document": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["iam:PassRole", "ec2:RunInstances"], "Resource": "*"}]}}]
+    },
+    {
+      "arn": "arn:aws:iam::123456789012:role/BuilderRole",
+      "type": "role",
+      "trust": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::123456789012:user/Engineer"}, "Action": "sts:AssumeRole"}]},
+      "permissions": ["sts:AssumeRole"],
+      "policies": []
+    },
+    {
+      "arn": "arn:aws:iam::123456789012:user/Engineer",
+      "type": "user",
+      "trust": {},
+      "permissions": ["sts:AssumeRole"],
+      "policies": []
+    }
+  ],
+  "resources": [
+    {"arn": "arn:aws:s3:::public-logs", "service": "s3", "public": true, "sensitive": false, "encrypted": false}
+  ],
+  "workloads": [
+    {"arn": "arn:aws:lambda:us-east-1:123456789012:function:deploy", "service": "lambda", "role": "arn:aws:iam::123456789012:role/DeployRole", "public": false}
+  ]
+}

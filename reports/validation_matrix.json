@@ -1,0 +1,191 @@
+{
+  "cases": [
+    {
+      "actual_rules": [
+        "CP-IAM-PE-003"
+      ],
+      "expected_rules": [
+        "CP-IAM-PE-003"
+      ],
+      "finding_count": 1,
+      "forbidden_rules": [],
+      "missing": [],
+      "name": "broad policy mutation",
+      "passed": true,
+      "risk_score": 8.18,
+      "unexpected": [],
+      "unique_ids": true
+    },
+    {
+      "actual_rules": [
+        "CP-IAM-PE-001"
+      ],
+      "expected_rules": [
+        "CP-IAM-PE-001"
+      ],
+      "finding_count": 1,
+      "forbidden_rules": [],
+      "missing": [],
+      "name": "PassRole plus Lambda",
+      "passed": true,
+      "risk_score": 6.02,
+      "unexpected": [],
+      "unique_ids": true
+    },
+    {
+      "actual_rules": [
+        "CP-IAM-PE-002"
+      ],
+      "expected_rules": [
+        "CP-IAM-PE-002"
+      ],
+      "finding_count": 1,
+      "forbidden_rules": [],
+      "missing": [],
+      "name": "PassRole plus EC2",
+      "passed": true,
+      "risk_score": 6.0,
+      "unexpected": [],
+      "unique_ids": true
+    },
+    {
+      "actual_rules": [
+        "CP-IAM-PE-004"
+      ],
+      "expected_rules": [
+        "CP-IAM-PE-004"
+      ],
+      "finding_count": 1,
+      "forbidden_rules": [],
+      "missing": [],
+      "name": "identity creation persistence",
+      "passed": true,
+      "risk_score": 5.96,
+      "unexpected": [],
+      "unique_ids": true
+    },
+    {
+      "actual_rules": [
+        "CP-IAM-001"
+      ],
+      "expected_rules": [
+        "CP-IAM-001"
+      ],
+      "finding_count": 1,
+      "forbidden_rules": [],
+      "missing": [],
+      "name": "wildcard trust",
+      "passed": true,
+      "risk_score": 5.27,
+      "unexpected": [],
+      "unique_ids": true
+    },
+    {
+      "actual_rules": [
+        "CP-IAM-XACCT-001"
+      ],
+      "expected_rules": [
+        "CP-IAM-XACCT-001"
+      ],
+      "finding_count": 1,
+      "forbidden_rules": [],
+      "missing": [],
+      "name": "unconditioned external trust",
+      "passed": true,
+      "risk_score": 5.21,
+      "unexpected": [],
+      "unique_ids": true
+    },
+    {
+      "actual_rules": [
+        "CP-DATA-001"
+      ],
+      "expected_rules": [
+        "CP-DATA-001"
+      ],
+      "finding_count": 1,
+      "forbidden_rules": [],
+      "missing": [],
+      "name": "public sensitive resource",
+      "passed": true,
+      "risk_score": 8.35,
+      "unexpected": [],
+      "unique_ids": true
+    },
+    {
+      "actual_rules": [
+        "CP-DATA-002"
+      ],
+      "expected_rules": [
+        "CP-DATA-002"
+      ],
+      "finding_count": 1,
+      "forbidden_rules": [],
+      "missing": [],
+      "name": "public unencrypted resource",
+      "passed": true,
+      "risk_score": 5.36,
+      "unexpected": [],
+      "unique_ids": true
+    },
+    {
+      "actual_rules": [],
+      "expected_rules": [],
+      "finding_count": 0,
+      "forbidden_rules": [
+        "CP-IAM-XACCT-001"
+      ],
+      "missing": [],
+      "name": "conditioned external trust negative control",
+      "passed": true,
+      "risk_score": 0,
+      "unexpected": [],
+      "unique_ids": true
+    },
+    {
+      "actual_rules": [],
+      "expected_rules": [],
+      "finding_count": 0,
+      "forbidden_rules": [
+        "CP-IAM-PE-001",
+        "CP-IAM-PE-002",
+        "CP-IAM-PE-003",
+        "CP-IAM-PE-004"
+      ],
+      "missing": [],
+      "name": "scoped least privilege negative control",
+      "passed": true,
+      "risk_score": 0,
+      "unexpected": [],
+      "unique_ids": true
+    },
+    {
+      "finding_count": 0,
+      "name": "empty snapshot",
+      "passed": true,
+      "risk_score": 0
+    }
+  ],
+  "cross_function": {
+    "advanced_finding_count": 3,
+    "advanced_unique_ids": true,
+    "baseline_new": 1,
+    "baseline_resolved": 0,
+    "deterministic": true,
+    "sarif_results": 3
+  },
+  "integration": {
+    "collect_without_consent_nonzero": true,
+    "fail_on_high_exit": 1,
+    "malformed_input_nonzero": true,
+    "remediation_exit": 0,
+    "remediation_scripts": 3,
+    "remediation_terraform": 3,
+    "sarif_exit": 0,
+    "sarif_version": "2.1.0",
+    "secret_retrieval_absent": true
+  },
+  "purpose": "Validate intended daily cloud-security workflow and reduce false positives through negative controls.",
+  "tool": "ZeroX IAMScope",
+  "version": "3.0.0"
+}
