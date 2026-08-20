@@ -123,6 +123,6 @@ ZeroX IAMScope is for authorised security research, internal assessment, and def
 
 [5]: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html "AWS IAM Access Analyzer policy validation"
 
-## Explainability and local walkthroughs
+## Explainability and rule governance
 
-Before using the project in an interview, assessment review, or public demonstration, read [`EXPERT_WALKTHROUGH.md`](EXPERT_WALKTHROUGH.md), [`LOCAL_TESTING_GUIDE.md`](LOCAL_TESTING_GUIDE.md), and [`RULE_CATALOG.md`](RULE_CATALOG.md). They explain the AWS concepts, rule decisions, evidence model, false-positive controls, safety boundaries, demo commands, and publication gates.
+For public review, [`RULE_CATALOG.md`](RULE_CATALOG.md) documents the AWS concepts, rule decisions, evidence requirements, false-positive controls, and remediation expectations. Private interview preparation and local testing notes are intentionally maintained outside the public repository.
